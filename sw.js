@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
     return
   }
   if (e.request.mode === 'navigate') {   // network first so a new build shows up at once; cached shell when offline
-    e.respondWith(fetch(e.request).then(res => {
+    e.respondWith(fetch(url.href, { cache: 'no-cache' }).then(res => {   // GitHub Pages lets the browser reuse the page for 10 minutes: always revalidate
       if (res.ok) caches.open(SHELL).then(c => c.put(ROOT, res.clone()))
       return res
     }).catch(() => caches.match(ROOT)))
