@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
       const hit = await c.match(e.request)
       if (hit) return hit
       const res = await fetch(e.request)
-      if (res.ok) c.put(e.request, res.clone())
+      if (res.ok) c.put(e.request, res.clone()).then(() => c.keys()).then(k => { for (const old of k.slice(0, Math.max(0, k.length - 200))) c.delete(old) })   // files of old versions go, oldest first
       return res
     }))
     return
